@@ -36,4 +36,10 @@ public class CategoriaController {
         model.addAttribute("categoria", categoria);
         return "categorias/formulario"; 
     }
+
+    @PostMapping("/guardar")
+    public String guardarCategoria(@ModelAttribute Categoria categoria) {
+        categoriaService.guardar(categoria);
+        return "redirect:/categorias";
+    }
 }
